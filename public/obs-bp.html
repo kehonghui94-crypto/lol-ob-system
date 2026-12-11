@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>OBS Auto-Reconnect BP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+    #stageFrame { position: fixed; inset: 0; width: 100vw; height: 100vh; border: none; background: transparent; display: block; }
+  </style>
+</head>
+<body>
+  <iframe id="stageFrame" allowtransparency="true" title="BP Overlay"></iframe>
+  <script>
+    (function () {
+      const BASE = 'http://127.0.0.1:3500';
+      const TARGET = '/bp?obs=1';
+      const frame = document.getElementById('stageFrame');
+      let loadedBootId = null;
+
+      async function checkServer() {
+        try {
+          const res = await fetch(`${BASE}/api/state?_=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error('offline');
+          const data = await res.json();
+          const bootId = String(data.serverBootId || 'online');
+          if (bootId !== loadedBootId) {
+            loadedBootId = bootId;
+            frame.src = `${BASE}${TARGET}&v=${bootId}`;
+          }
+        } catch (_) {
+          if (loadedBootId !== null) {
+            loadedBootId = null;
+            frame.removeAttribute('src');
+          }
+        }
+      }
+      checkServer();
+      setInterval(checkServer, 1500);
+    })();
+  </script>
+</body>
+</html>

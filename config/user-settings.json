@@ -1,0 +1,70 @@
+{
+  "theme": {
+    "brandMark": "S16",
+    "brandTitle": "PRO SERIES",
+    "brandLogoUrl": "",
+    "showBrandLogo": true,
+    "blueColor": "#1d8cff",
+    "redColor": "#e62b38",
+    "panelOpacity": 0.93,
+    "showCoaches": true,
+    "bpUpperMode": "splash",
+    "obTopScale": 100,
+    "obBottomScale": 100,
+    "obBottomOffset": 0
+  },
+  "obOptions": {
+    "showTopScorebug": true,
+    "showObjectives": false,
+    "showBottomDock": true,
+    "showCornerStageTag": false,
+    "showRunesMode": "hide",
+    "showLiveFeed": true,
+    "showItemAlerts": true,
+    "centerMetric": "goldDiff",
+    "showGoldGraph": false,
+    "showDamagePanel": false
+  },
+  "tournament": {
+    "title": "SWISS ROUND 3 (1-1)",
+    "subtitle": "CUSTOM TOURNAMENT BROADCAST",
+    "patch": "PATCH 26.22",
+    "format": "BO5",
+    "gameNumber": 1,
+    "fearlessEnabled": true
+  },
+  "teams": {
+    "blue": {
+      "tag": "IG",
+      "name": "INVICTUS GAMING",
+      "region": "LPL #4",
+      "score": 0,
+      "coach": "KEZMAN",
+      "logoText": "IG",
+      "logoUrl": "",
+      "players": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "red": {
+      "tag": "HLE",
+      "name": "HANWHA LIFE",
+      "region": "LCK #2",
+      "score": 0,
+      "coach": "HOMME",
+      "logoText": "HLE",
+      "logoUrl": "",
+      "players": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  }
+}

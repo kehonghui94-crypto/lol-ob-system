@@ -1,0 +1,1166 @@
+.bp-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #050608;
+  color: #ffffff;
+}
+
+.bp-root.upper-transparent {
+  background: transparent;
+}
+
+/* 1. 顶部 54px 黑曜铂金品牌栏 */
+.bp-top-strip {
+  position: relative;
+  z-index: 20;
+  height: 54px;
+  width: 100%;
+  background: #040507;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bp-root.upper-transparent .bp-top-strip {
+  background: rgba(3, 3, 4, 0.94);
+}
+
+.top-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.top-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+}
+
+.top-emblem {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-emblem svg,
+.top-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.top-mark-num {
+  font-family: var(--font-hero);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+}
+
+.top-brand-divider {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, transparent, rgba(216, 192, 138, 0.7), transparent);
+}
+
+.top-brand-right {
+  font-family: var(--font-art);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(242, 234, 214, 0.92);
+  text-transform: uppercase;
+}
+
+/* 2. 上半屏无镜头专属主舞台 */
+.bp-upper-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.bp-root.upper-transparent .bp-upper-stage {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 模式 A: 无边框沉浸全画幅原画舞台 */
+.cinema-backdrop {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.bp-root.upper-splash .cinema-backdrop {
+  display: block;
+}
+
+.upper-splash-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  opacity: 0.6;
+  transform: scale(1.03);
+  transition: opacity 0.45s ease, transform 6s ease-out;
+}
+
+.upper-splash-art.is-empty {
+  opacity: 0;
+}
+
+.upper-splash-art.is-switching {
+  opacity: 0.1;
+  transition: opacity 0.12s ease;
+}
+
+.upper-splash-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(5, 6, 9, 0.08) 0%, rgba(5, 6, 9, 0.78) 76%, #050608 100%),
+    linear-gradient(180deg, rgba(4, 5, 7, 0.75) 0%, transparent 28%, rgba(4, 5, 7, 0.48) 72%, #050608 100%);
+}
+
+/* 上蓝下红 + 按五路对齐的黑曜铂金无畏征召矩阵栏 (零圆角、建筑切角) */
+.fearless-matrix-bar {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 11px 20px;
+  background: rgba(6, 7, 10, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 2px solid var(--champagne);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.72);
+  max-width: 1760px;
+}
+
+.fearless-matrix-bar.hidden {
+  display: none;
+}
+
+.fm-legend {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 5px;
+}
+
+.fm-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.62);
+  height: 18px;
+  line-height: 18px;
+}
+
+.fm-side-tag {
+  height: 34px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.blue-side-tag {
+  background: rgba(0, 157, 255, 0.14);
+  border-left: 3px solid var(--blue-core);
+  color: #7cd4ff;
+}
+
+.red-side-tag {
+  background: rgba(229, 45, 39, 0.14);
+  border-left: 3px solid var(--red-core);
+  color: #ff8a86;
+}
+
+.fm-games-row {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.fm-game-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 18px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fm-game-col:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.fm-game-head {
+  height: 18px;
+  display: grid;
+  grid-template-columns: 30px repeat(5, 34px);
+  align-items: center;
+  gap: 4px;
+}
+
+.fm-g-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.fm-role-mini {
+  width: 13px;
+  height: 13px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-role-mini svg {
+  width: 13px;
+  height: 13px;
+}
+
+.fm-lane-row {
+  display: grid;
+  grid-template-columns: 30px repeat(5, 34px);
+  align-items: center;
+  gap: 4px;
+}
+
+.fm-row-mark {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.fm-row-mark.is-blue { color: var(--blue-core); }
+.fm-row-mark.is-red { color: var(--red-core); }
+
+.fm-champ-tile {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  background: #0d1016;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.fm-champ-tile.tile-blue {
+  border-top: 2px solid var(--blue-core);
+}
+
+.fm-champ-tile.tile-red {
+  border-bottom: 2px solid var(--red-core);
+}
+
+.fm-champ-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(80%) brightness(0.75);
+}
+
+.fm-champ-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 47%, rgba(255, 255, 255, 0.72) 49%, rgba(255, 255, 255, 0.72) 51%, transparent 53%);
+}
+
+/* 舞台中央偏下焦点字幕 */
+.cinema-focus-caption {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 1020px;
+}
+
+.cfc-status {
+  font-family: var(--font-art);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--champagne);
+  text-transform: uppercase;
+}
+
+.cfc-status.is-red {
+  color: #ff7e88;
+}
+
+.cfc-hero-name {
+  font-family: var(--font-art);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #ffffff 30%, #e5d2a4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.9));
+}
+
+.cfc-sub {
+  font-family: var(--font-tactical);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(226, 232, 242, 0.72);
+  text-transform: uppercase;
+}
+
+/* 模式 B: 战术总览看板 */
+.tactical-board {
+  position: absolute;
+  inset: 26px 340px 116px;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bp-root.upper-tactical .tactical-board {
+  display: flex;
+}
+
+.tb-match-header {
+  height: 82px;
+  background: #0a0c10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  grid-template-columns: 1fr 220px 1fr;
+  align-items: center;
+  padding: 0 22px;
+}
+
+.tb-team {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.red-tb {
+  justify-content: flex-end;
+}
+
+.tb-crest {
+  width: 52px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.tb-crest img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.tb-names {
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-names.align-right {
+  align-items: flex-end;
+}
+
+.tb-tag {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tb-full {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.tb-score {
+  margin-left: auto;
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--blue-core);
+}
+
+.red-tb .tb-score {
+  margin-left: 0;
+  margin-right: auto;
+  color: var(--red-core);
+}
+
+.tb-series-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tb-stage {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tb-bo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.tb-body-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  min-height: 0;
+}
+
+.tb-spotlight-box {
+  position: relative;
+  background: #090b0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tb-spotlight-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.tb-spot-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(5, 6, 8, 0.92) 0%, transparent 60%);
+}
+
+.tb-spot-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-spot-caption span {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.tb-spot-caption strong {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.tb-fearless-panel {
+  background: #090b0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tb-fp-head {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.72);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tb-fp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.tb-fp-game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 3. 底部核心 BP 区 (1:1 对齐图四) */
+.bp-lower-third {
+  position: relative;
+  z-index: 20;
+  width: 1920px;
+  flex-shrink: 0;
+}
+
+/* 左右悬浮 COACH + 5-Ban 黑盒 */
+.floating-ban-pods {
+  position: absolute;
+  bottom: 318px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.ban-pod {
+  background: rgba(5, 6, 9, 0.95);
+  padding: 8px 10px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.blue-ban-pod {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.red-ban-pod {
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+}
+
+.coach-header {
+  text-align: center;
+  font-family: var(--font-art);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(240, 232, 212, 0.92);
+  text-transform: uppercase;
+}
+
+.coach-header.hidden {
+  display: none;
+}
+
+.ban-row-five {
+  display: flex;
+  gap: 5px;
+}
+
+.ban-box {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  background: #06070a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+/* 左上→右下对角直线劈裂双半片容器 */
+.ban-half {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease;
+}
+
+.ban-half-top {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.ban-half-bot {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.ban-half img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  display: block;
+}
+
+.ban-box.has-champ .ban-half img {
+  opacity: 1;
+}
+
+/* Ban 完成瞬间：沿左上→右下对角直线利落劈裂错位 + 褪色冷银暗影 */
+.ban-box.is-completed .ban-half-top {
+  transform: translate(1.8px, -1.8px);
+  filter: grayscale(68%) contrast(1.12) brightness(0.68);
+}
+
+.ban-box.is-completed .ban-half-bot {
+  transform: translate(-1.8px, 1.8px);
+  filter: grayscale(68%) contrast(1.12) brightness(0.58);
+}
+
+.ban-box.is-completed {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* 左上→右下利落对角割线 SVG */
+.ban-shatter-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  transition: opacity 0.22s ease;
+}
+
+.ban-box.is-completed .ban-shatter-svg {
+  opacity: 1;
+}
+
+.ban-shatter-svg .crack-shadow {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.92);
+  stroke-width: 3.6;
+}
+
+.ban-shatter-svg .crack-main {
+  fill: none;
+  stroke: rgba(246, 240, 224, 0.94);
+  stroke-width: 1.45;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.85));
+}
+
+/* 落刀瞬间沿左上→右下 45° 对角线的冷白斩击闪光 */
+.ban-slash-flash {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  top: 50%;
+  height: 3.5px;
+  background: linear-gradient(90deg, transparent, #ffffff 35%, #f5e2b2 65%, transparent);
+  transform: translateY(-50%) rotate(45deg) scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.ban-box.just-banned .ban-slash-flash {
+  animation: banBladeSlash 0.42s cubic-bezier(0.12, 0.85, 0.24, 1) forwards;
+}
+
+@keyframes banBladeSlash {
+  0% { transform: translateY(-50%) rotate(45deg) scaleX(0.1); opacity: 1; }
+  40% { transform: translateY(-50%) rotate(45deg) scaleX(1.25); opacity: 1; }
+  100% { transform: translateY(-50%) rotate(45deg) scaleX(1.4); opacity: 0; }
+}
+
+.ban-box.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+/* =====================================================================
+   60fps 极细丝滑流光倒计时光束 (1.5px 激光细丝 + 持续向心流动的铂金流光 + 锐利星芒针尖)
+   彻底替代粗笨白条与圆形光斑
+   ===================================================================== */
+.draft-fuse-rail {
+  position: relative;
+  width: 1920px;
+  height: 3px;
+  background: rgba(12, 14, 20, 0.95);
+  display: flex;
+  overflow: visible;
+  z-index: 25;
+}
+
+.fuse-half {
+  width: 960px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.fuse-left { justify-content: flex-end; }
+.fuse-right { justify-content: flex-start; }
+
+.fuse-cord {
+  position: relative;
+  height: 1.5px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(216, 192, 138, 0.55) 22%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(195, 224, 255, 0.55) 78%,
+    rgba(255, 255, 255, 0.96) 100%
+  );
+  background-size: 260px 100%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55), 0 0 14px rgba(216, 192, 138, 0.25);
+  will-change: width, background-position;
+}
+
+.fuse-left .fuse-cord {
+  animation: streamInwardLeft 1.15s linear infinite;
+}
+
+.fuse-right .fuse-cord {
+  animation: streamInwardRight 1.15s linear infinite;
+}
+
+/* 极细水平针尖星芒流光头 (纤细尖锐，如激光划过，绝非大圆点) */
+.fuse-spark {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.draft-fuse-rail.is-burning .fuse-spark {
+  opacity: 1;
+}
+
+.spark-left {
+  left: -2px;
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 248, 226, 0.85) 18%, transparent 100%);
+  box-shadow: -2px 0 10px #ffffff, 0 0 14px rgba(243, 226, 184, 0.75);
+}
+
+.spark-right {
+  right: -2px;
+  background: linear-gradient(270deg, #ffffff 0%, rgba(255, 248, 226, 0.85) 18%, transparent 100%);
+  box-shadow: 2px 0 10px #ffffff, 0 0 14px rgba(243, 226, 184, 0.75);
+}
+
+/* 最后 10 秒流光加速 + 炽热金赤微光紧迫感 */
+.draft-fuse-rail.is-urgent .fuse-cord {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    rgba(255, 165, 96, 0.8) 28%,
+    #ffffff 50%,
+    rgba(255, 86, 86, 0.85) 75%,
+    #ffffff 100%
+  );
+  background-size: 200px 100%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 20px rgba(255, 96, 72, 0.65);
+}
+
+.draft-fuse-rail.is-urgent .fuse-left .fuse-cord {
+  animation-duration: 0.48s;
+}
+
+.draft-fuse-rail.is-urgent .fuse-right .fuse-cord {
+  animation-duration: 0.48s;
+}
+
+.draft-fuse-rail.is-urgent .spark-left {
+  width: 78px;
+  box-shadow: -3px 0 14px #ffffff, 0 0 22px rgba(255, 96, 72, 0.9);
+}
+
+.draft-fuse-rail.is-urgent .spark-right {
+  width: 78px;
+  box-shadow: 3px 0 14px #ffffff, 0 0 22px rgba(255, 96, 72, 0.9);
+}
+
+@keyframes streamInwardLeft {
+  from { background-position: 0 0; }
+  to { background-position: 260px 0; }
+}
+
+@keyframes streamInwardRight {
+  from { background-position: 260px 0; }
+  to { background-position: 0 0; }
+}
+
+/* 底部 312px 全宽 11 列主栏: 800 + 320 + 800 = 1920px */
+.draft-main-strip {
+  width: 1920px;
+  height: 312px;
+  display: grid;
+  grid-template-columns: 800px 320px 800px;
+  background: #000000;
+}
+
+.picks-five-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 160px);
+  height: 312px;
+}
+
+/* 单张选手竖版立绘卡 (去掉召唤师技能、放大并统一左对齐竖排选手 ID + 大号白色分路图标) */
+.pick-card {
+  position: relative;
+  width: 160px;
+  height: 312px;
+  background: #0a0c10;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.red-strip .pick-card {
+  border-right: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pick-card .card-splash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.pick-card.has-champ .card-splash {
+  opacity: 0.68;
+  filter: saturate(0.84);
+}
+
+.pick-card.is-locked .card-splash {
+  opacity: 1;
+  transform: scale(1);
+  filter: saturate(1.04);
+}
+
+.pick-card .card-bottom-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 5, 8, 0.78) 0%, rgba(4, 5, 8, 0.34) 26%, transparent 54%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.46) 36%, transparent 66%);
+  pointer-events: none;
+}
+
+/* 底部阵营细色线 */
+.blue-strip .pick-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--blue-core);
+}
+
+.red-strip .pick-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red-core);
+}
+
+.blue-strip .pick-card.is-active {
+  box-shadow: inset 0 0 0 2px #2ee8f0, inset 0 -46px 56px rgba(0, 168, 255, 0.28);
+}
+
+.red-strip .pick-card.is-active {
+  box-shadow: inset 0 0 0 2px var(--red-core), inset 0 -46px 56px rgba(229, 45, 39, 0.28);
+}
+
+/* 锁定白色斜向光扫 */
+.pick-card .card-lock-flash {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.8) 50%, transparent 60%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.pick-card.just-locked .card-lock-flash {
+  animation: cardFlashSweep 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardFlashSweep {
+  0% { transform: translateX(-115%); opacity: 1; }
+  100% { transform: translateX(115%); opacity: 0; }
+}
+
+/* 正立从上往下排列选手 ID (不侧躺、不倒转，超长自动省略号) + 左下分路图标 */
+.card-vertical-ign {
+  position: absolute;
+  top: 14px;
+  left: 8px;
+  width: 28px;
+  max-height: 242px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  font-family: 'Rajdhani', 'Barlow Condensed', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: #f6f8fc;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.96), 0 0 3px rgba(0, 0, 0, 0.92);
+  overflow: hidden;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.card-vertical-ign.is-compact {
+  font-size: 15.5px;
+  line-height: 1.05;
+  gap: 0;
+}
+
+.card-vertical-ign .ign-ch {
+  display: block;
+  text-align: center;
+  white-space: pre;
+}
+
+.card-vertical-ign .ign-ch.is-space {
+  height: 6px;
+}
+
+.card-vertical-ign .ign-ellipsis {
+  display: block;
+  margin-top: -1px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: rgba(235, 240, 250, 0.92);
+}
+
+.card-role-icon {
+  position: absolute;
+  bottom: 13px;
+  left: 8px;
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+  opacity: 0.94;
+  z-index: 4;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.92));
+}
+
+.card-role-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 纯黑精雕中央 320px 对阵方盒 */
+.center-matchup-hub {
+  width: 320px;
+  height: 312px;
+  background: #020305;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 14px 24px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hub-brand-slot {
+  font-family: var(--font-art);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--champagne);
+  text-transform: uppercase;
+  min-height: 18px;
+}
+
+/* BO3 (2 格) / BO5 (3 格) 战队小局比分方框条 (1:1 复刻世界赛/LPL 中框样式，BO1 自动隐藏) */
+.hub-series-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-top: -2px;
+}
+
+.hub-series-row.hidden {
+  display: none;
+}
+
+.hub-bo-pips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hub-bo-box {
+  width: 22px;
+  height: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hub-series-row.is-bo3 .hub-bo-box {
+  width: 30px;
+}
+
+.hub-bo-box.won-blue {
+  background: var(--blue-core);
+  border-color: #82ceff;
+  box-shadow: 0 0 8px rgba(29, 140, 255, 0.6);
+}
+
+.hub-bo-box.won-red {
+  background: var(--red-core);
+  border-color: #ff8e96;
+  box-shadow: 0 0 8px rgba(230, 43, 56, 0.6);
+}
+
+.hub-side-pick-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-family: var(--font-art);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #f7f9fc;
+  text-transform: uppercase;
+}
+
+.hub-play-tri {
+  font-size: 14px;
+  color: #ffffff;
+  transition: transform 0.25s ease;
+}
+
+.hub-play-tri.point-left {
+  transform: rotate(180deg);
+}
+
+.hub-logos-triad {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.hub-team-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hub-team-logo.has-img {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+}
+
+.hub-team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 放大醒目的中央召唤师奖杯图标 (58x58) */
+.hub-center-cup {
+  width: 58px;
+  height: 58px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hub-center-cup svg,
+.hub-center-cup img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hub-tags-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.hub-big-tag {
+  font-family: var(--font-hero);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.hub-patch-footer {
+  font-family: var(--font-art);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(216, 192, 138, 0.88);
+  text-transform: uppercase;
+}

@@ -1,0 +1,182 @@
+/* =====================================================================
+   本地离线高定赛事艺术字体库 (100% 本地 /assets/fonts/ 加载，国内零延迟零失效)
+   ===================================================================== */
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/assets/fonts/BigShouldersDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/assets/fonts/BigShouldersDisplay-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/assets/fonts/BigShouldersDisplay-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/assets/fonts/Cinzel-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/assets/fonts/Cinzel-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rajdhani';
+  src: url('/assets/fonts/Rajdhani-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rajdhani';
+  src: url('/assets/fonts/Rajdhani-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/assets/fonts/BarlowCondensed-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/assets/fonts/BarlowCondensed-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/assets/fonts/BarlowCondensed-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* =====================================================================
+     ATELIER NOIR & CHAMPAGNE PLATINUM // 黑曜刃面 × 铂金高定赛事视觉体系
+     ===================================================================== */
+  --bg-void: #040507;
+  --noir-pure: #06070a;
+  --noir-velvet: rgba(7, 8, 12, 0.94);
+  --noir-elevated: rgba(13, 15, 21, 0.96);
+  --noir-sub: rgba(5, 6, 9, 0.9);
+
+  /* 拉丝香槟铂金与金属刻线 */
+  --champagne: #d8c08a;
+  --champagne-bright: #f3e2b8;
+  --champagne-dim: rgba(216, 192, 138, 0.28);
+  --platinum-line: rgba(255, 255, 255, 0.16);
+  --platinum-bright: rgba(255, 255, 255, 0.34);
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+
+  /* 蓝方：深邃钴蓝宝石 */
+  --blue-core: #1d8cff;
+  --blue-bright: #5cb8ff;
+  --blue-muted: rgba(29, 140, 255, 0.18);
+
+  /* 红方：竞技绯红朱砂 */
+  --red-core: #e62b38;
+  --red-bright: #ff626d;
+  --red-muted: rgba(230, 43, 56, 0.18);
+
+  --gold-core: #d8c08a;
+  --baron-violet: #9e74f0;
+
+  /* 文本层级 */
+  --text-stark: #f7f9fc;
+  --text-secondary: #bcc5d3;
+  --text-muted: #6c7686;
+
+  /* 全局统一 Times New Roman 经典高雅衬线字体 (英数 100% Times New Roman，中文平滑衔接典雅衬线) */
+  --font-hero: 'Times New Roman', 'STZhongsong', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei UI', serif;
+  --font-art: 'Times New Roman', 'STZhongsong', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei UI', serif;
+  --font-display: 'Times New Roman', 'STZhongsong', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei UI', serif;
+  --font-tactical: 'Times New Roman', 'STZhongsong', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei UI', serif;
+  --font-ui: 'Times New Roman', 'STZhongsong', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei UI', serif;
+  --font-mono: 'Rajdhani', 'Barlow Condensed', Consolas, monospace;
+
+  /* 动态控制台变量 */
+  --panel-opacity: 0.93;
+  --ob-top-scale: 1;
+  --ob-bottom-scale: 1;
+  --ob-bottom-offset: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-display);
+  color: var(--text-stark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.broadcast-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.broadcast-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+.official-worlds-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  display: block;
+}
+
+.official-obj-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

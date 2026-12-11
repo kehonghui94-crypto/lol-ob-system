@@ -1,0 +1,9 @@
+node_modules/
+runtime/
+server/.cache/
+overlay/userdata/
+overlay/_extract/
+overlay/webview2.zip
+*.log
+.DS_Store
+Thumbs.db

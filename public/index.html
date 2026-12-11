@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英雄联盟国服 专属 BP & 局内 OB 美化控制台</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <!-- 顶栏：国服连接诊断 + 动态测试模拟器 -->
+  <header class="admin-topbar">
+    <div class="brand-cluster">
+      <div class="brand-emblem" id="adminCrest"></div>
+      <div>
+        <div class="brand-title">LOL BROADCAST STUDIO // 专属 BP & 局内 OB 美化系统</div>
+        <div class="brand-sub">国服 LCU + 2999 实时接管 · 全部品牌/主题/尺寸配置自动本地保存</div>
+      </div>
+    </div>
+
+    <div class="status-cluster">
+      <div class="conn-pill" id="lcuStatusPill">
+        <span class="dot"></span>
+        <span id="lcuStatusTxt">LCU 大厅: 检测中</span>
+      </div>
+      <div class="conn-pill" id="gameStatusPill">
+        <span class="dot"></span>
+        <span id="gameStatusTxt">2999 局内: 等待对局</span>
+      </div>
+    </div>
+
+    <div class="sim-cluster">
+      <button class="btn btn-cyan" id="btnSimBp">▶ 模拟完整 BP 流程测试</button>
+      <button class="btn btn-crimson" id="btnSimOb">▶ 模拟局内 OB 实时数据跳动</button>
+      <button class="btn btn-ghost hidden" id="btnSimStop">■ 停止模拟</button>
+    </div>
+  </header>
+
+  <!-- 国服客户端路径与连接提示 -->
+  <div class="connector-notice" id="connectorNotice">
+    <span id="connectorMsg">正在检测国服英雄联盟客户端...</span>
+    <div class="connector-actions">
+      <input type="text" id="customClientDirInput" placeholder="可选: 粘贴国服 LeagueClient 目录路径 (如 D:\WeGameApps\英雄联盟\LeagueClient)" />
+      <button class="btn btn-sm" id="btnSaveClientDir">绑定路径</button>
+    </div>
+  </div>
+
+  <main class="admin-layout">
+    <!-- 左栏：双画面 16:9 实时监看器 + 网页手动 20 步全局 BP 控场台 -->
+    <section class="monitor-column">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">LIVE PREVIEW // BP 与局内 OB 实时画面监看</span>
+          <div class="obs-links">
+            <button class="btn btn-sm btn-gold" data-copy="/stage">复制 OBS 自动切换全能源 (推荐)</button>
+            <button class="btn btn-sm" data-copy="/bp?obs=1">复制 BP 源</button>
+            <a class="btn btn-sm btn-ghost" href="/bp" target="_blank">BP ↗</a>
+            <button class="btn btn-sm" data-copy="/ob?obs=1">复制 OB 源</button>
+            <a class="btn btn-sm btn-ghost" href="/ob" target="_blank">OB ↗</a>
+          </div>
+        </div>
+
+        <div class="monitors-grid">
+          <div class="monitor-box">
+            <div class="monitor-bar">
+              <span class="mon-tag cyan-tag">BP OVERLAY (1920×1080)</span>
+              <div class="mon-controls">
+                <select id="selBpUpperQuick" title="无选手摄像头时 BP 上半屏呈现方式">
+                  <option value="splash">上半屏: 无边框沉浸英雄原画 (推荐)</option>
+                  <option value="tactical">上半屏: 对阵与无畏征召战术板</option>
+                  <option value="transparent">上半屏: OBS 全透明直通底层画面</option>
+                </select>
+              </div>
+            </div>
+            <div class="iframe-aspect">
+              <iframe src="/bp" title="BP Live Preview"></iframe>
+            </div>
+          </div>
+
+          <div class="monitor-box">
+            <div class="monitor-bar">
+              <span class="mon-tag crimson-tag">IN-GAME OB HUD (1920×1080)</span>
+              <div class="mon-controls">
+                <button class="btn btn-xs btn-gold" id="btnCycleRunes">符文展示: 自动</button>
+                <button class="btn btn-xs" id="btnToggleGoldGraph">经济差曲线</button>
+                <button class="btn btn-xs" id="btnToggleMetric">切换: 经济差 / 补刀差</button>
+              </div>
+            </div>
+            <div class="iframe-aspect">
+              <iframe src="/ob" title="OB Live Preview"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实时赛制 (BO1 / BO3 / BO5) 与小局比分一键控场条 (同步 BP 中框与 OB 顶栏) -->
+        <div class="series-quick-bar" id="seriesQuickBar">
+          <div class="sqb-group">
+            <span class="sqb-label">赛制切换</span>
+            <div class="sqb-bo-tabs">
+              <button class="btn btn-xs sqb-bo-btn" data-bo="BO1">BO1</button>
+              <button class="btn btn-xs sqb-bo-btn" data-bo="BO3">BO3</button>
+              <button class="btn btn-xs sqb-bo-btn" data-bo="BO5">BO5</button>
+            </div>
+          </div>
+
+          <div class="sqb-score-center">
+            <div class="sqb-team blue-sqb">
+              <span class="sqb-tag" id="sqbBlueTag">IG</span>
+              <button class="btn btn-xs sqb-step" id="btnBlueScoreMinus" title="蓝方减 1 分">−</button>
+              <span class="sqb-num tabular" id="sqbBlueScore">1</span>
+              <button class="btn btn-xs btn-cyan sqb-step" id="btnBlueScorePlus" title="蓝方赢一局 (+1)">+</button>
+            </div>
+            <span class="sqb-vs">:</span>
+            <div class="sqb-team red-sqb">
+              <button class="btn btn-xs btn-crimson sqb-step" id="btnRedScorePlus" title="红方赢一局 (+1)">+</button>
+              <span class="sqb-num tabular" id="sqbRedScore">1</span>
+              <button class="btn btn-xs sqb-step" id="btnRedScoreMinus" title="红方减 1 分">−</button>
+              <span class="sqb-tag" id="sqbRedTag">HLE</span>
+            </div>
+          </div>
+
+          <div class="sqb-group">
+            <span class="sqb-status" id="sqbSeriesStatus">BO5 · 3 胜制</span>
+            <button class="btn btn-xs btn-ghost" id="btnResetSeriesScore">重置 0:0</button>
+          </div>
+        </div>
+
+        <!-- 左上角元素龙快捷校准条 (当地图刷出龙魂而 2999 接口未回报时，1 键秒切且倒计时保持实时同步) -->
+        <div class="dragon-quick-bar" id="dragonQuickBar">
+          <span class="sqb-label">当前小龙校准</span>
+          <div class="dqb-btns">
+            <button class="btn btn-xs dqb-btn" data-drake="elemental" title="自动/中性元素亚龙">自动</button>
+            <button class="btn btn-xs dqb-btn" data-drake="infernal" title="炼狱火龙"><img src="/assets/icons/dragon_infernal.png" alt="火" />火</button>
+            <button class="btn btn-xs dqb-btn" data-drake="ocean" title="海洋水龙"><img src="/assets/icons/dragon_ocean.png" alt="水" />水</button>
+            <button class="btn btn-xs dqb-btn" data-drake="cloud" title="云端风龙"><img src="/assets/icons/dragon_cloud.png" alt="风" />风</button>
+            <button class="btn btn-xs dqb-btn" data-drake="mountain" title="山脉土龙"><img src="/assets/icons/dragon_mountain.png" alt="土" />土</button>
+            <button class="btn btn-xs dqb-btn" data-drake="hextech" title="海克斯电龙"><img src="/assets/icons/dragon_hextech.png" alt="电" />电</button>
+            <button class="btn btn-xs dqb-btn" data-drake="chemtech" title="炼金科技龙"><img src="/assets/icons/dragon_chemtech.png" alt="炼" />炼</button>
+            <button class="btn btn-xs dqb-btn" data-drake="elder" title="远古巨龙"><img src="/assets/icons/dragon_elder.png" alt="远古" />远古</button>
+            <button class="btn btn-xs btn-cyan" id="btnManualBlueDrake" title="回放快进跳过击杀时：手动补记蓝方拿龙并开启5:00倒计时">+蓝龙</button>
+            <button class="btn btn-xs btn-crimson" id="btnManualRedDrake" title="回放快进跳过击杀时：手动补记红方拿龙并开启5:00倒计时">+红龙</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 网页手动 20 步全局 BP 控场器 -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">MANUAL & FEARLESS DRAFT // 网页手动全局 BP 控场器 (不进客户端也可组织比赛 BP)</span>
+          <div class="draft-ctrl-btns">
+            <button class="btn btn-sm btn-gold" id="btnDraftReset">↺ 开启新一局 20 步 BP</button>
+            <button class="btn btn-sm" id="btnDraftPrev">← 撤回一步</button>
+            <button class="btn btn-sm" id="btnDraftTimer">⏯ 暂停/继续读秒</button>
+            <button class="btn btn-sm btn-cyan" id="btnDraftLock">✓ 锁定当前英雄</button>
+          </div>
+        </div>
+
+        <div class="manual-draft-status">
+          <span id="adminDraftPhase">当前阶段: 1ST PICK</span>
+          <input type="text" id="champSearchInput" placeholder="搜索英雄中文名 / 称号 / 英文 ID (如: 克烈 / 阿狸 / Ambessa)..." />
+          <label class="chk-inline">
+            <input type="checkbox" id="chkFearless" checked />
+            <span>启用无畏征召 (全局 BP)</span>
+          </label>
+          <button class="btn btn-xs btn-gold" id="btnArchiveFearless">+ 归档本局 10 英雄至无畏池</button>
+          <button class="btn btn-xs btn-ghost" id="btnClearFearless">清空无畏池</button>
+        </div>
+
+        <div class="champ-picker-grid" id="champPickerGrid"></div>
+      </div>
+    </section>
+
+    <!-- 右栏：专属品牌与主题外观定制 + 对阵战队配置 + 局内图层尺寸对齐 -->
+    <aside class="control-column">
+      <!-- 1. 专属品牌与视觉主题定制 -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">MY BRAND & THEME // 专属品牌与外观定制 (自动保存)</span>
+          <button class="btn btn-sm btn-cyan" id="btnApplyTheme">保存品牌与配色</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>顶部召唤师奖杯旁短标 (如 S16 / 26 / 留空)</span>
+            <input type="text" id="inpBrandMark" placeholder="例如: S16" />
+          </label>
+          <label>
+            <span>顶部右侧你的赛事/频道名</span>
+            <input type="text" id="inpBrandTitle" placeholder="例如: PRO SERIES / 内战杯" />
+          </label>
+          <label style="grid-column: span 2;">
+            <span>专属赛事徽章 Logo 图片 URL (留空使用默认极简奖杯徽章)</span>
+            <input type="text" id="inpBrandLogoUrl" placeholder="https://... (支持透明 PNG / SVG)" />
+          </label>
+          <label>
+            <span>蓝方主题色</span>
+            <input type="color" id="inpBlueColor" value="#00a6ff" style="width:100%;height:32px;background:#080b12;border:1px solid rgba(255,255,255,0.2);" />
+          </label>
+          <label>
+            <span>红方主题色</span>
+            <input type="color" id="inpRedColor" value="#f0384e" style="width:100%;height:32px;background:#080b12;border:1px solid rgba(255,255,255,0.2);" />
+          </label>
+          <label style="grid-column: span 2;">
+            <span>水晶玻璃通透度 (数值越低越晶莹透明): <strong id="lblPanelOpacity">78%</strong></span>
+            <input type="range" id="rngPanelOpacity" min="50" max="95" value="78" />
+          </label>
+        </div>
+
+        <div class="toggles-wrap" style="margin-top:4px;">
+          <label class="chk-inline"><input type="checkbox" id="chkShowBrandLogo" checked /><span>显示赛事徽章图标</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkShowCoaches" checked /><span>BP 显示 COACH 教练栏</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkObsTransparent" /><span>本地预览开启 OBS 纯透明底</span></label>
+        </div>
+      </div>
+
+      <!-- 2. 对局阶段与赛制 -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">MATCH & SERIES // 对局阶段与赛制</span>
+          <button class="btn btn-sm btn-gold" id="btnSwapSides">⇄ 一键红蓝方换边</button>
+        </div>
+        <div class="form-grid">
+          <label>
+            <span>对局阶段描述 (如 SWISS ROUND / 决赛)</span>
+            <input type="text" id="inpEventTitle" />
+          </label>
+          <label>
+            <span>自定义游戏版本号 (BP 中框底部)</span>
+            <input type="text" id="inpPatch" placeholder="例如: PATCH 26.20" />
+          </label>
+          <label>
+            <span>赛制 (BO1 / BO3 / BO5)</span>
+            <select id="selFormat">
+              <option value="BO1">BO1 (单局)</option>
+              <option value="BO3">BO3 (三局两胜)</option>
+              <option value="BO5">BO5 (五局三胜)</option>
+            </select>
+          </label>
+          <label>
+            <span>当前小局 (Game)</span>
+            <input type="number" id="inpGameNum" min="1" max="5" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-sm btn-cyan" id="btnApplyTournament">应用对局信息</button>
+        </div>
+      </div>
+
+      <!-- 3. 红蓝双方战队与选手名单 -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">TEAMS & PLAYERS // 红蓝双方战队与选手 ID</span>
+          <button class="btn btn-sm btn-cyan" id="btnApplyTeams">保存战队与名单</button>
+        </div>
+        <div class="teams-editor-grid">
+          <div class="team-edit-card blue-card">
+            <div class="te-head">BLUE SIDE // 蓝色方</div>
+            <div class="te-row">
+              <input type="text" id="bTag" placeholder="简称 (IG)" style="width:74px" />
+              <input type="text" id="bName" placeholder="全称 (INVICTUS GAMING)" />
+            </div>
+            <div class="te-row">
+              <input type="text" id="bRegion" placeholder="副标/赛区 (LPL #4)" />
+              <input type="text" id="bCoach" placeholder="教练 (可留空)" />
+              <input type="number" id="bScore" min="0" max="3" title="大比分" style="width:58px" />
+            </div>
+            <input type="text" id="bLogoUrl" placeholder="队标图片 URL (留空显示简称徽章)" />
+            <div class="roster-inputs">
+              <input type="text" id="bP0" placeholder="TOP 上单 ID" />
+              <input type="text" id="bP1" placeholder="JGL 打野 ID" />
+              <input type="text" id="bP2" placeholder="MID 中单 ID" />
+              <input type="text" id="bP3" placeholder="BOT 下路 ID" />
+              <input type="text" id="bP4" placeholder="SUP 辅助 ID" />
+            </div>
+          </div>
+
+          <div class="team-edit-card red-card">
+            <div class="te-head">RED SIDE // 红色方</div>
+            <div class="te-row">
+              <input type="text" id="rTag" placeholder="简称 (HLE)" style="width:74px" />
+              <input type="text" id="rName" placeholder="全称 (HANWHA LIFE)" />
+            </div>
+            <div class="te-row">
+              <input type="text" id="rRegion" placeholder="副标/赛区 (LCK #2)" />
+              <input type="text" id="rCoach" placeholder="教练 (可留空)" />
+              <input type="number" id="rScore" min="0" max="3" title="大比分" style="width:58px" />
+            </div>
+            <input type="text" id="rLogoUrl" placeholder="队标图片 URL (留空显示简称徽章)" />
+            <div class="roster-inputs">
+              <input type="text" id="rP0" placeholder="TOP 上单 ID" />
+              <input type="text" id="rP1" placeholder="JGL 打野 ID" />
+              <input type="text" id="rP2" placeholder="MID 中单 ID" />
+              <input type="text" id="rP3" placeholder="BOT 下路 ID" />
+              <input type="text" id="rP4" placeholder="SUP 辅助 ID" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 局内 OB 模块开关与尺寸微调 (适配不同游戏内 HUD 缩放) -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">OB HUD ALIGNMENT // 局内 OB 模块开关与缩放对齐</span>
+        </div>
+
+        <div class="toggles-wrap">
+          <label class="chk-inline"><input type="checkbox" id="chkObTop" checked /><span>顶部双层计分牌</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkObObj" checked /><span>左上角大小龙计时贴片</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkObBottom" checked /><span>底部 5v5 对位面板</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkObFeed" checked /><span>实时击杀与中立资源播报</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkObItems" checked /><span>实时核心成装更新播报</span></label>
+          <label class="chk-inline"><input type="checkbox" id="chkCornerStage" /><span>左下角选中英雄框顶眉条</span></label>
+        </div>
+
+        <div class="form-grid" style="margin-top:6px;">
+          <label>
+            <span>顶部计分牌缩放: <strong id="lblTopScale">100%</strong></span>
+            <input type="range" id="rngTopScale" min="80" max="120" value="100" />
+          </label>
+          <label>
+            <span>底部对位面板缩放: <strong id="lblBottomScale">100%</strong></span>
+            <input type="range" id="rngBottomScale" min="80" max="115" value="100" />
+          </label>
+          <label>
+            <span>回放模式底部抬升 (0=贴底, 96=避让回放进度条): <strong id="lblBottomOffset">0px</strong></span>
+            <input type="range" id="rngBottomOffset" min="0" max="140" step="4" value="0" />
+          </label>
+          <label>
+            <span>地图布局自适应模式 (实机自动识别)</span>
+            <select id="selGameMode">
+              <option value="CLASSIC">召唤师峡谷 (完整大小龙/视野/先机)</option>
+              <option value="KIWI">海克斯大乱斗 / ARAM (精简无野怪与0视野)</option>
+            </select>
+          </label>
+          <label style="grid-column: span 2;">
+            <span>直读本地 .rofl 录像战绩与符文到 OB 预览 (如 e:\HN1-11548923898.rofl)</span>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="inpRoflPath" value="e:\HN1-11548923898.rofl" style="flex:1;" />
+              <button class="btn btn-xs btn-gold" id="btnLoadRofl">载入 ROFL 战绩</button>
+            </div>
+          </label>
+          <label>
+            <span>左上角大龙坑怪物预览 (实机自动切换)</span>
+            <select id="selVoidMonster">
+              <option value="">自动 (随时间: 巢虫→先锋→男爵)</option>
+              <option value="voidgrubs">虚空巢虫 (图5/图6)</option>
+              <option value="herald">峡谷先锋 (图4/图7)</option>
+              <option value="baron">纳什男爵 (图3)</option>
+            </select>
+          </label>
+          <label>
+            <span>左上角属性龙预览 (实机自动同步)</span>
+            <select id="selNextDragon">
+              <option value="infernal">炼狱亚龙 (火龙 · 图3)</option>
+              <option value="ocean">海洋亚龙 (水龙 · 图4)</option>
+              <option value="cloud">云端亚龙 (风龙 · 图5)</option>
+              <option value="hextech">海克斯科技龙 (电龙 · 图6)</option>
+              <option value="chemtech">炼金科技龙 (图7)</option>
+              <option value="mountain">山脉亚龙 (土龙)</option>
+              <option value="elder">远古巨龙</option>
+            </select>
+          </label>
+          <label style="grid-column: span 2; flex-direction: row; align-items: center; gap: 8px;">
+            <button class="btn btn-xs" id="btnToggleVoidSpawned">切换大龙坑: 倒计时 / 已刷新纯图标(图6)</button>
+            <button class="btn btn-xs" id="btnToggleDrakeSpawned">切换小龙坑: 倒计时 / 已刷新纯图标(图6)</button>
+          </label>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="adminToast">已更新</div>
+
+  <script src="/js/clientSync.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

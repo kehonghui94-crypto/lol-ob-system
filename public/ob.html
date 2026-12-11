@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Atelier Noir Broadcast OB HUD</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/ob.css" />
+</head>
+<body>
+  <div class="broadcast-viewport">
+    <div id="obCanvas" class="broadcast-canvas ob-root">
+      <!-- 独立预览参考底图 (OBS ?obs=1 或接入实机游戏画面后自动隐藏) -->
+      <div class="preview-rift-bg">
+        <div class="rift-vignette"></div>
+      </div>
+
+      <!-- 浏览器直连实时游戏画面层 (无需 OBS，点击右上角即可直采英雄联盟窗口，OBS 模式下自动禁用) -->
+      <video id="liveGameVideo" class="live-game-video hidden" autoplay playsinline muted></video>
+
+      <!-- 右上角浏览器直采控制条 (仅非 OBS 独立标签页可见；接入画面后自动隐身，鼠标移至右上角浮现) -->
+      <div class="browser-capture-bar" id="browserCaptureBar">
+        <button class="cap-btn cap-primary" id="btnCaptureGame" title="直接选择《英雄联盟》游戏或回放窗口作为实时底图">📺 接入游戏画面</button>
+        <button class="cap-btn cap-stop hidden" id="btnStopCapture">断开画面</button>
+        <button class="cap-btn" id="btnObFullscreen" title="全屏纯享 OB 画面">⛶ 全屏</button>
+      </div>
+
+      <!-- 1. 左上角黑曜切角野区计时刃片 (已隐藏) -->
+      <aside class="topleft-timers hidden" id="topleftTimers">
+        <div class="noir-obj-blade void-pill">
+          <div class="blade-icon-bay void-ico" id="tlVoidIco"></div>
+          <div class="blade-timer-col">
+            <span class="blade-kicker" id="tlVoidLabel">HERALD</span>
+            <span class="blade-clock tabular" id="tlVoidVal">0:19</span>
+          </div>
+        </div>
+
+        <div class="noir-obj-blade dragon-pill" id="dragonObjCard">
+          <div class="blade-icon-bay dragon-ico" id="tlDragonIco"></div>
+          <div class="blade-timer-col">
+            <span class="blade-kicker" id="tlDragonLabel">INFERNAL</span>
+            <span class="blade-clock tabular" id="tlDragonVal">2:19</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 1.5 左侧实时成装完成播报流 (仅核心成装/辅助终极装弹出，6秒自动隐退，不挡团战) -->
+      <aside class="item-alert-stack" id="itemAlertStack"></aside>
+
+      <!-- 1.8 右侧实时击杀 / 一血 / 多杀 / 中立资源 / 推塔 赛事播报流 -->
+      <aside class="live-event-feed" id="liveEventFeed"></aside>
+
+      <!-- 2. 顶部建筑级双层黑曜铂金计分牌 (940px 上下同宽严格镜像网格 + 无位移嵌入式经济差微标) -->
+      <header class="top-scorebug-wrap" id="topScorebugWrap">
+        <div class="scorebug-upper">
+          <!-- 顶部贯穿香槟铂金极细高光线 -->
+          <div class="upper-top-rail"></div>
+
+          <!-- 蓝方半翼 (严格 4 列镜像网格：战队 176 | 推塔 76 | 经济 118 | 击杀 64) -->
+          <div class="sb-side blue-side">
+            <div class="side-edge-blade blue-blade"></div>
+
+            <div class="sb-team-identity">
+              <div class="sb-bo-pips" id="obBlueDots"></div>
+              <div class="sb-team-crest" id="obBlueLogo">IG</div>
+              <div class="sb-team-text">
+                <div class="sb-tag-line">
+                  <span class="sb-team-tag blue-tag-color" id="obBlueTag">IG</span>
+                </div>
+                <span class="sb-team-seed" id="obBlueRegion">LPL #4</span>
+              </div>
+            </div>
+
+            <div class="sb-stat sb-tower-stat">
+              <span class="sb-ico" id="icoBlueTower"></span>
+              <span class="sb-num sb-tower-num tabular" id="obBlueTowers">1</span>
+            </div>
+
+            <div class="sb-stat sb-gold-stat">
+              <span class="sb-ico coins-ico" id="icoBlueCoins"></span>
+              <span class="sb-num sb-gold-num tabular" id="obBlueGold">27.0K</span>
+              <span class="sb-lead-tag blue-lead-tag tabular hidden" id="obBlueLeadBadge">+1.2K</span>
+            </div>
+
+            <div class="sb-kill-num tabular" id="obBlueKills">8</div>
+          </div>
+
+          <!-- 中央雕刻级召唤师徽章中枢 -->
+          <div class="sb-center-crest">
+            <span class="crest-hairline"></span>
+            <div class="sb-center-cup" id="obCenterCup"></div>
+            <span class="crest-hairline"></span>
+          </div>
+
+          <!-- 红方半翼 (严格 4 列镜像网格：击杀 64 | 经济 118 | 推塔 76 | 战队 176) -->
+          <div class="sb-side red-side">
+            <div class="sb-kill-num tabular" id="obRedKills">4</div>
+
+            <div class="sb-stat sb-gold-stat">
+              <span class="sb-num sb-gold-num tabular" id="obRedGold">25.8K</span>
+              <span class="sb-ico coins-ico" id="icoRedCoins"></span>
+              <span class="sb-lead-tag red-lead-tag tabular hidden" id="obRedLeadBadge">+1.2K</span>
+            </div>
+
+            <div class="sb-stat sb-tower-stat">
+              <span class="sb-num sb-tower-num tabular" id="obRedTowers">1</span>
+              <span class="sb-ico" id="icoRedTower"></span>
+            </div>
+
+            <div class="sb-team-identity red-identity">
+              <div class="sb-team-text align-end">
+                <div class="sb-tag-line">
+                  <span class="sb-team-tag red-tag-color" id="obRedTag">HLE</span>
+                </div>
+                <span class="sb-team-seed" id="obRedRegion">LCK #2</span>
+              </div>
+              <div class="sb-team-crest" id="obRedLogo">HLE</div>
+              <div class="sb-bo-pips" id="obRedDots"></div>
+            </div>
+
+            <div class="side-edge-blade red-blade"></div>
+          </div>
+        </div>
+
+        <!-- 下层倒梯形切角副翼：5路大招精雕圆环 + 2026分路任务香槟金刻点 + 先机盾牌 + 真实元素龙 + 时钟 -->
+        <div class="scorebug-lower">
+          <div class="sb-sub-wing blue-sub">
+            <div class="sb-ult-roles" id="obBlueUltRoles"></div>
+            <div class="sb-feats-stat">
+              <span class="sb-feats-ico" id="icoBlueFeats"></span>
+              <span class="sb-feats-num tabular" id="obBlueGrubs">2</span>
+            </div>
+          </div>
+
+          <div class="sb-clock-drakes">
+            <div class="sb-earned-drakes blue-earned" id="obBlueDragons"></div>
+            <span class="sb-clock-digits tabular" id="obMatchClock">14:41</span>
+            <div class="sb-earned-drakes red-earned" id="obRedDragons"></div>
+          </div>
+
+          <div class="sb-sub-wing red-sub">
+            <div class="sb-feats-stat">
+              <span class="sb-feats-num tabular" id="obRedGrubs">1</span>
+              <span class="sb-feats-ico" id="icoRedFeats"></span>
+            </div>
+            <div class="sb-ult-roles" id="obRedUltRoles"></div>
+          </div>
+        </div>
+
+        <!-- 实时中立资源击杀/抢龙精雕横幅 (紧贴顶栏正下方，不遮挡地图视野) -->
+        <div class="noir-obj-ribbon hidden" id="objectiveRibbon">
+          <div class="nor-icon-box" id="norIconBox"></div>
+          <span class="nor-team" id="norTeamTag">IG</span>
+          <img class="nor-killer-av" id="norKillerAv" alt="" />
+          <span class="nor-killer-name" id="norKillerName">Wei</span>
+          <span class="nor-verb" id="norVerb">击杀</span>
+          <span class="nor-target" id="norTargetName">炼狱亚龙</span>
+          <span class="nor-steal-badge hidden" id="norStealBadge">STOLEN · 抢龙</span>
+        </div>
+
+        <!-- 大龙 Power Play 黑曜紫刃条 -->
+        <div class="noir-powerplay hidden" id="powerPlayBar">
+          <span class="npp-label">BARON POWER PLAY</span>
+          <span class="npp-sep">/</span>
+          <span class="npp-team" id="cppTeam">IG</span>
+          <span class="npp-gold tabular" id="cppGold">+1,520G</span>
+          <span class="npp-time tabular" id="cppTime">2:45</span>
+        </div>
+      </header>
+
+      <!-- 3. 可选左下角赛事阶段眉条 -->
+      <div class="corner-stage-strip hidden" id="cornerStageStrip">
+        <span class="cs-brand" id="csBrandBox"></span>
+        <span class="cs-mark" id="csBrandMark">S16</span>
+        <span class="cs-stage" id="csStageTxt">SWISS ROUND 3 (1-1)</span>
+      </div>
+
+      <!-- 4. 可选团队经济差曲线浮窗 (默认隐藏，仅导播手动开启) -->
+      <aside class="gold-trend-popup hidden" id="goldGraphDrawer">
+        <div class="gtp-head">
+          <span>GOLD ADVANTAGE</span>
+          <strong class="tabular" id="ggCurrentLead">+1.2K</strong>
+        </div>
+        <svg id="goldTrendSvg" class="gtp-svg" viewBox="0 0 420 88" preserveAspectRatio="none"></svg>
+      </aside>
+
+      <!-- 5. 底部黑曜铂金 5v5 精雕对位栏 (开局 0:00~0:55 在 6 格装备槽原位展示符文，55s 兵线上线丝滑转场回装备栏) -->
+      <footer class="bottom-noir-deck" id="obBottomDock">
+        <div class="deck-top-gold-rail"></div>
+        <div class="deck-rune-badge" id="deckRuneBadge">RUNES · 开局符文</div>
+        <div class="scoreboard-rows" id="dockRowsContainer"></div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/js/clientSync.js"></script>
+  <script src="/js/ob.js"></script>
+</body>
+</html>

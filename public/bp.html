@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Custom Tournament Pick & Ban UI</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/bp.css" />
+</head>
+<body>
+  <div class="broadcast-viewport">
+    <div id="bpCanvas" class="broadcast-canvas bp-root upper-splash">
+      <!-- 1. 顶部纯黑品牌栏 ([大号召唤师奖杯 S16 | 自定义品牌名]) -->
+      <header class="bp-top-strip" id="bpTopStrip">
+        <div class="top-brand-group">
+          <div class="top-brand-left">
+            <span class="top-emblem" id="topBrandEmblem"></span>
+            <span class="top-mark-num" id="topBrandMark">S16</span>
+          </div>
+          <span class="top-brand-divider" id="topBrandDivider"></span>
+          <div class="top-brand-right" id="topBrandTitle">PRO SERIES</div>
+        </div>
+      </header>
+
+      <!-- 2. 上半屏无选手摄像头专属主舞台 -->
+      <section class="bp-upper-stage" id="bpUpperStage">
+        <!-- 模式 A: 无边框沉浸全画幅英雄主视觉 + 上蓝下红分路对齐全局无畏池 -->
+        <div class="cinema-backdrop" id="cinemaBackdrop">
+          <img id="upperSplashImg" class="upper-splash-art" alt="" />
+          <div class="upper-splash-vignette"></div>
+
+          <!-- 优化后的全局无畏征召池：上排蓝方、下排红方，按 TOP/JGL/MID/BOT/SUP 五路垂直对齐 -->
+          <div class="fearless-matrix-bar" id="floatingFearlessBar">
+            <div class="fm-legend">
+              <div class="fm-title">FEARLESS</div>
+              <div class="fm-side-tag blue-side-tag">BLUE</div>
+              <div class="fm-side-tag red-side-tag">RED</div>
+            </div>
+            <div class="fm-games-row" id="floatingFearlessList"></div>
+          </div>
+
+          <!-- 中下部舒展呼吸感焦点信息 -->
+          <div class="cinema-focus-caption" id="cinemaFocusCaption">
+            <div class="cfc-status" id="cfcStatus">BLUE SIDE PICKING</div>
+            <div class="cfc-hero-name" id="cfcHeroName">仙灵女巫 · 璐璐</div>
+            <div class="cfc-sub" id="cfcSub">MEIKO · SUPPORT</div>
+          </div>
+        </div>
+
+        <!-- 模式 B: 对阵与无畏征召战术总览看板 -->
+        <div class="tactical-board" id="tacticalBoard">
+          <div class="tb-match-header">
+            <div class="tb-team blue-tb">
+              <div class="tb-crest" id="tbBlueCrest">IG</div>
+              <div class="tb-names">
+                <span class="tb-tag" id="tbBlueTag">IG</span>
+                <span class="tb-full" id="tbBlueFull">INVICTUS GAMING</span>
+              </div>
+              <span class="tb-score tabular" id="tbBlueScore">1</span>
+            </div>
+
+            <div class="tb-series-mid">
+              <span class="tb-stage" id="tbStageTitle">SWISS ROUND 3</span>
+              <span class="tb-bo" id="tbBoFormat">GAME 1 · BO5</span>
+            </div>
+
+            <div class="tb-team red-tb">
+              <span class="tb-score tabular" id="tbRedScore">1</span>
+              <div class="tb-names align-right">
+                <span class="tb-tag" id="tbRedTag">HLE</span>
+                <span class="tb-full" id="tbRedFull">HANWHA LIFE</span>
+              </div>
+              <div class="tb-crest" id="tbRedCrest">HLE</div>
+            </div>
+          </div>
+
+          <div class="tb-body-grid">
+            <div class="tb-spotlight-box">
+              <img id="tbSpotImg" alt="" />
+              <div class="tb-spot-mask"></div>
+              <div class="tb-spot-caption">
+                <span id="tbSpotKicker">ACTIVE DRAFT</span>
+                <strong id="tbSpotTitle">READY TO DRAFT</strong>
+              </div>
+            </div>
+            <div class="tb-fearless-panel">
+              <div class="tb-fp-head">FEARLESS DRAFT // 蓝红双方分路已用英雄池</div>
+              <div class="tb-fp-body" id="tbFearlessBody"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 底部核心 BP 区 (1:1 还原图四比例与结构：无召唤师技能、大号召唤师奖杯中框、放大左对齐选手名与分路图标) -->
+      <section class="bp-lower-third">
+        <!-- 左右悬浮教练与 5-Ban 黑盒 -->
+        <div class="floating-ban-pods">
+          <div class="ban-pod blue-ban-pod">
+            <div class="coach-header" id="blueCoachRow">COACH: <span id="blueCoachVal">KEZMAN</span></div>
+            <div class="ban-row-five" id="blueBanRow"></div>
+          </div>
+
+          <div class="ban-pod red-ban-pod">
+            <div class="coach-header" id="redCoachRow">COACH: <span id="redCoachVal">HOMME</span></div>
+            <div class="ban-row-five" id="redBanRow"></div>
+          </div>
+        </div>
+
+        <!-- 选人栏顶沿 60fps 双翼向心纯白烧绳子倒计时条 -->
+        <div class="draft-fuse-rail" id="draftFuseRail">
+          <div class="fuse-half fuse-left">
+            <div class="fuse-cord" id="fuseCordLeft">
+              <span class="fuse-spark spark-left"></span>
+            </div>
+          </div>
+          <div class="fuse-half fuse-right">
+            <div class="fuse-cord" id="fuseCordRight">
+              <span class="fuse-spark spark-right"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11 列全宽主栏: 5 张蓝方竖卡 (5*160=800) + 中央黑框 (320) + 5 张红方竖卡 (5*160=800) = 1920px -->
+        <div class="draft-main-strip">
+          <div class="picks-five-strip blue-strip" id="bluePicksStrip"></div>
+
+          <!-- 1:1 复刻图四中央黑底对阵中枢 -->
+          <div class="center-matchup-hub">
+            <div class="hub-brand-slot" id="hubBrandSlot">PRO SERIES</div>
+
+            <div class="hub-series-row hidden" id="hubSeriesRow">
+              <div class="hub-bo-pips" id="hubBluePips"></div>
+              <div class="hub-bo-pips" id="hubRedPips"></div>
+            </div>
+
+            <div class="hub-side-pick-row">
+              <span class="hub-side-label">BLUE SIDE</span>
+              <span class="hub-play-tri" id="hubTurnArrow">▶</span>
+              <span class="hub-pick-label">1ST PICK</span>
+            </div>
+
+            <div class="hub-logos-triad">
+              <div class="hub-team-logo" id="hubBlueLogo">IG</div>
+              <div class="hub-center-cup" id="hubCenterCup"></div>
+              <div class="hub-team-logo" id="hubRedLogo">HLE</div>
+            </div>
+
+            <div class="hub-tags-row">
+              <span class="hub-big-tag" id="hubBlueTag">IG</span>
+              <span class="hub-big-tag" id="hubRedTag">HLE</span>
+            </div>
+
+            <div class="hub-patch-footer" id="hubPatchTxt">PATCH 26.20</div>
+          </div>
+
+          <div class="picks-five-strip red-strip" id="redPicksStrip"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="/js/clientSync.js"></script>
+  <script src="/js/bp.js"></script>
+</body>
+</html>

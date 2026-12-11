@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Auto-Switching Broadcast Stage (BP ↔ OB)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+    .layer-frame {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      background: transparent;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .layer-frame.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="frameBp" class="layer-frame" src="/bp?obs=1" title="Auto BP Layer"></iframe>
+  <iframe id="frameOb" class="layer-frame" src="/ob?obs=1" title="Auto OB Layer"></iframe>
+
+  <script>
+    (function () {
+      const fBp = document.getElementById('frameBp');
+      const fOb = document.getElementById('frameOb');
+
+      function applyScene(scene) {
+        fBp.classList.toggle('active', scene === 'bp');
+        fOb.classList.toggle('active', scene === 'ob');
+      }
+
+      function connect() {
+        const es = new EventSource('/api/events');
+        es.onmessage = (ev) => {
+          try {
+            const st = JSON.parse(ev.data);
+            applyScene(st.activeScene || 'idle');
+          } catch (_) {}
+        };
+        es.onerror = () => {
+          es.close();
+          setTimeout(connect, 1800);
+        };
+      }
+
+      fetch('/api/state')
+        .then((r) => r.json())
+        .then((st) => applyScene(st.activeScene || 'idle'))
+        .catch(() => {});
+
+      connect();
+    })();
+  </script>
+</body>
+</html>
