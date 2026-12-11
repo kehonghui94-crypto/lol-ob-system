@@ -197,24 +197,24 @@
     return ch;
   }
 
-  // 将选手 ID 按正立字符从上往下排版，超长自动紧凑并在底部截断为省略号 "..."
+  // 将选手 ID 使用经典大气衬线字体按正立大写字符从上往下排版、底部下对齐，超长自动紧凑并截断为 "..."
   function renderVerticalPlayerName(el, rawName) {
-    const clean = String(rawName || '').trim();
+    const clean = String(rawName || '').trim().toUpperCase();
     if (el._lastRawIgn === clean) return;
     el._lastRawIgn = clean;
     el.title = clean;
 
     const chars = Array.from(clean);
     const isCjk = (c) => /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/.test(c);
-    const visualUnits = chars.reduce((sum, c) => sum + (c === ' ' ? 0.4 : isCjk(c) ? 1.08 : 0.9), 0);
-    const compact = visualUnits > 7.8;
+    const visualUnits = chars.reduce((sum, c) => sum + (c === ' ' ? 0.4 : isCjk(c) ? 1.06 : 0.98), 0);
+    const compact = visualUnits > 8.5;
     el.classList.toggle('is-compact', compact);
 
-    const maxBudgetPx = 236;
-    const cjkH = compact ? 17.5 : 20.2;
-    const latinH = compact ? 16.0 : 18.5;
-    const spaceH = 6;
-    const ellipsisH = 15;
+    const maxBudgetPx = 268;
+    const cjkH = compact ? 20.0 : 23.5;
+    const latinH = compact ? 19.2 : 22.8;
+    const spaceH = 8;
+    const ellipsisH = 17;
 
     const heights = chars.map((c) => (c === ' ' ? spaceH : isCjk(c) ? cjkH : latinH));
     const totalH = heights.reduce((a, b) => a + b, 0);

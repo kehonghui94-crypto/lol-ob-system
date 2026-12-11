@@ -1,6 +1,6 @@
 {
   "name": "lol-worlds26-broadcast",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "英雄联盟 S16 (Worlds 2026) 风格国服赛事全局 BP 与局内 OB HUD 导播系统",
   "main": "server/index.js",
   "scripts": {
